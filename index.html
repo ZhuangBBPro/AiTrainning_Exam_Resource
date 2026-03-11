@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>训练师理论题库练习</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <main class="app-shell">
+      <section id="start-view" class="view active">
+        <div class="hero-card">
+          <p class="eyebrow">本地离线练习系统</p>
+          <h1>人工智能训练师理论题库</h1>
+          <p class="subtitle">基于 PDF 抽取的 900 题，按 book_answer 作为唯一判分依据。</p>
+
+          <div class="stats-grid">
+            <article>
+              <h3>题库总量</h3>
+              <p id="total-count">900</p>
+            </article>
+            <article>
+              <h3>是非题</h3>
+              <p id="judge-count">300</p>
+            </article>
+            <article>
+              <h3>单选题</h3>
+              <p id="single-count">300</p>
+            </article>
+            <article>
+              <h3>多选题</h3>
+              <p id="multiple-count">300</p>
+            </article>
+          </div>
+
+          <div class="rule-box">
+            <p>每次随机抽取 100 题：单选 40 + 是非 30 + 多选 30</p>
+            <p>总分 100 分：每题 1 分，多选按全对计分</p>
+          </div>
+
+          <div class="mode-select">
+            <p class="mode-title">答题模式</p>
+            <label class="mode-option">
+              <input type="radio" name="quiz-mode" value="training" checked />
+              <span>训练模式</span>
+            </label>
+            <label class="mode-option">
+              <input type="radio" name="quiz-mode" value="exam" />
+              <span>考试模式</span>
+            </label>
+          </div>
+
+          <button id="start-btn" class="primary-btn">开始答题</button>
+        </div>
+      </section>
+
+      <section id="quiz-view" class="view">
+        <header class="quiz-head">
+          <div>
+            <h2>答题列表</h2>
+            <p id="progress-text">已答 0 / 100</p>
+            <p id="mode-text" class="mode-text">当前模式：考试模式</p>
+          </div>
+          <div class="quiz-actions">
+            <button id="home-btn" class="ghost-btn">返回首页</button>
+            <button id="submit-btn" class="ghost-btn">提交试卷</button>
+          </div>
+        </header>
+
+        <div class="quiz-layout">
+          <aside class="question-nav-wrap">
+            <h3>题号导航</h3>
+            <div id="question-nav" class="question-nav"></div>
+          </aside>
+
+          <section class="question-panel">
+            <div class="question-meta">
+              <span id="current-index">第 1 题</span>
+              <span id="current-type" class="type-pill">单选题</span>
+            </div>
+            <h3 id="question-text" class="question-text"></h3>
+            <div id="options" class="options"></div>
+
+            <footer class="panel-actions">
+              <button id="prev-btn" class="ghost-btn">上一题</button>
+              <div class="next-zone">
+                <p id="next-feedback" class="next-feedback hidden" aria-live="polite"></p>
+                <button id="next-btn" class="primary-btn">下一题</button>
+              </div>
+            </footer>
+          </section>
+        </div>
+      </section>
+
+      <section id="result-view" class="view">
+        <div class="result-card">
+          <p class="eyebrow">成绩结算</p>
+          <h2 id="final-score">0 分</h2>
+          <p id="final-summary" class="subtitle"></p>
+
+          <div id="score-breakdown" class="breakdown"></div>
+
+          <button id="restart-btn" class="primary-btn">再来一套</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="./data/questions.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
